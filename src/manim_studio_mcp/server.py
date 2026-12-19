@@ -44,9 +44,12 @@ def _manim_bin() -> str:
     env_bin = os.environ.get("MANIM_STUDIO_BIN")
     if env_bin:
         return env_bin
-    sibling = Path(sys.executable).resolve().parent / "manim"
-    if sibling.exists():
-        return str(sibling)
+    for candidate in (
+        Path(sys.executable).parent / "manim",
+        Path(sys.prefix) / "bin" / "manim",
+    ):
+        if candidate.exists():
+            return str(candidate)
     found = shutil.which("manim")
     if found:
         return found
