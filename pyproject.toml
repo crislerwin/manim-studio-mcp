@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "manim-studio-mcp"
+version = "0.1.0"
+description = "MCP server for producing 3Blue1Brown-style educational videos with Manim Community, a mathematical Design System (Bronze Editorial), Gemini TTS, and automated frame/audio quality gates."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=1.6.0",
+    "manim>=0.19.0",
+    "numpy>=1.26.0",
+    "google-genai>=1.0.0",
+]
+
+[project.scripts]
+manim-studio-mcp = "manim_studio_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manim_studio_mcp"]

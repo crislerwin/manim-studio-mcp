@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+media/
+audio_cache/
+.pytest_cache/
+.DS_Store
+*.mp4
+*.wav
+*.png
