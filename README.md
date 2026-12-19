@@ -1,6 +1,12 @@
-# Manim Studio MCP
+# Manim Studio MCP (Plugin + Skill + MCP Server)
 
-MCP server (`stdio`) for producing **3Blue1Brown-style** educational videos with **Manim Community**, a **Bronze Editorial Mathematical Design System** (`φ` golden-ratio zones, safe-bounds assertions, parametric containers), **Gemini TTS** (`gemini-3.8-flash-lite-tts` with SHA-256 audio caching), automated keyframe extraction, and post-render `ffmpeg silencedetect` verification.
+All-in-one bundle for producing **3Blue1Brown-style** educational videos with **Manim Community**, a **Bronze Editorial Mathematical Design System** (`φ` golden-ratio zones, safe-bounds assertions, parametric containers), **Gemini TTS** (`gemini-3.8-flash-lite-tts` with SHA-256 audio caching), a **Richard Feynman + High-Retention Scripting Skill**, automated keyframe extraction, and post-render `ffmpeg silencedetect` verification.
+
+## What's Included
+
+- **MCP Server (`src/manim_studio_mcp/`)**: 7 typed tools (`video_get_design_system`, `video_save_script`, `video_save_scene`, `video_render_preview`, `video_render_final`, `video_list_projects`, `video_open`) + static Manim CE linter.
+- **Bundled Skill (`skills/manim-architecture-videos/SKILL.md`)**: Complete Feynman didactics + High-Retention AV Script (2-column, *But/Therefore*, *Setup–Tension–Payoff*, CTA) + 3B1B art direction + HITL gate.
+- **Antigravity Plugin Manifest (`plugin.json` + `mcp_config.json`)**: Ready to install/load as a single unit.
 
 ## Features
 

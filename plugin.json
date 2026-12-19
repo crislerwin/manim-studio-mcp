@@ -1,0 +1,16 @@
+{
+  "name": "manim-studio",
+  "displayName": "Manim Studio",
+  "version": "0.1.0",
+  "description": "3Blue1Brown-style educational video studio: Manim Community MCP server, Bronze Editorial Mathematical Design System, Gemini TTS, and Feynman high-retention scripting skill.",
+  "author": {
+    "name": "crislerwin",
+    "url": "https://github.com/crislerwin"
+  },
+  "repository": "https://github.com/crislerwin/manim-studio-mcp",
+  "suggestedPrompts": [
+    "Create a 3-minute 3B1B-style video explaining Consistent Hashing",
+    "Draft a Feynman-style 2-column script explaining how LLMs work",
+    "List my rendered Manim Studio video projects"
+  ]
+}

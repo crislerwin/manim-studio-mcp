@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "manim-studio": {
+      "command": "manim-studio-mcp"
+    }
+  }
+}
