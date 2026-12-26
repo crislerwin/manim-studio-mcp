@@ -47,6 +47,8 @@ def _manim_bin() -> str:
     for candidate in (
         Path(sys.executable).parent / "manim",
         Path(sys.prefix) / "bin" / "manim",
+        _output_root() / ".venv" / "bin" / "manim",
+        Path("~/OpenBot/Shared/videos/.venv/bin/manim").expanduser(),
     ):
         if candidate.exists():
             return str(candidate)
@@ -73,11 +75,33 @@ def _safe_slug(slug: str) -> str:
     return clean
 
 
+def _resolve_gemini_api_key(env: dict[str, str]) -> str | None:
+    key = env.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    # Fallback: read from user's login shell (~/.zshrc) when GUI MCP hosts omit shell exports
+    try:
+        out = subprocess.check_output(
+            ["/bin/zsh", "-ic", 'printf "%s" "${GEMINI_API_KEY:-}"'],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        ).strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    return None
+
+
 def _build_env() -> dict[str, str]:
     env = os.environ.copy()
     existing_pp = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{KIT_DIR}:{existing_pp}" if existing_pp else str(KIT_DIR)
     env["PATH"] = f"/opt/homebrew/bin:/usr/local/bin:{env.get('PATH', '')}"
+    key = _resolve_gemini_api_key(env)
+    if key:
+        env["GEMINI_API_KEY"] = key
     return env
 
 
